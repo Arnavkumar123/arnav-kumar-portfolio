@@ -39,8 +39,7 @@ export function TypingText({ items, className }: TypingTextProps) {
   return (
     <span className={className} aria-live="polite">
       {text}
-      <span className="ml-1 inline-block h-5 w-[2px] animate-pulse bg-cyan-300 align-middle" />
+      <span className="ml-1 inline-block h-5 w-[2px] animate-pulse bg-sky-500 align-middle" />
     </span>
   );
 }
-

@@ -1,5 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 import { cn } from "@/utils/cn";
 
 type CtaButtonProps = {
@@ -19,13 +21,15 @@ export function CtaButton({
   disabled = false,
   className,
 }: CtaButtonProps) {
+  const ref = useRef<HTMLAnchorElement | HTMLSpanElement | null>(null);
+
   const base =
-    "group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/70 focus:ring-offset-0";
+    "group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-sky-400/60 focus:ring-offset-0";
 
   const styles =
     variant === "primary"
-      ? "bg-white text-slate-950 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_20px_60px_rgba(34,211,238,0.18)] hover:-translate-y-0.5 hover:bg-cyan-100"
-      : "border border-white/[0.12] bg-white/5 text-white hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-cyan-400/10";
+      ? "bg-slate-950 text-white shadow-[0_0_0_1px_rgba(15,23,42,0.04),0_18px_50px_rgba(14,165,233,0.18)] hover:-translate-y-0.5 hover:bg-slate-800"
+      : "border border-slate-200 bg-white/80 text-slate-700 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:text-slate-950";
 
   const content = (
     <>
@@ -34,11 +38,32 @@ export function CtaButton({
     </>
   );
 
+  function handleMove(event: React.PointerEvent<HTMLAnchorElement | HTMLSpanElement>) {
+    const node = ref.current;
+    if (!node) return;
+
+    const rect = node.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 12;
+    node.style.transform = `translate3d(${x * 0.25}px, ${y * 0.25}px, 0)`;
+  }
+
+  function handleLeave() {
+    const node = ref.current;
+    if (!node) return;
+    node.style.transform = "translate3d(0, 0, 0)";
+  }
+
   const classes = cn(base, styles, className);
 
   if (disabled) {
     return (
-      <span className={cn(classes, "cursor-not-allowed opacity-70")}>
+      <span
+        ref={ref as React.RefObject<HTMLSpanElement>}
+        className={cn(classes, "cursor-not-allowed opacity-70")}
+        onPointerMove={handleMove}
+        onPointerLeave={handleLeave}
+      >
         {content}
       </span>
     );
@@ -46,15 +71,29 @@ export function CtaButton({
 
   if (external) {
     return (
-      <a href={href} className={classes} target="_blank" rel="noreferrer">
+      <a
+        ref={ref as React.RefObject<HTMLAnchorElement>}
+        href={href}
+        className={classes}
+        target="_blank"
+        rel="noreferrer"
+        onPointerMove={handleMove}
+        onPointerLeave={handleLeave}
+      >
         {content}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes}>
+    <a
+      ref={ref as React.RefObject<HTMLAnchorElement>}
+      href={href}
+      className={classes}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+    >
       {content}
-    </Link>
+    </a>
   );
 }

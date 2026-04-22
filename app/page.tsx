@@ -1,12 +1,13 @@
 import { Navbar } from "@/components/navbar";
-import { Hero } from "@/components/hero";
-import { About } from "@/components/about";
-import { Skills } from "@/components/skills";
-import { Experience } from "@/components/experience";
-import { Projects } from "@/components/projects";
-import { Certifications } from "@/components/certifications";
-import { Contact } from "@/components/contact";
-import { Footer } from "@/components/footer";
+import { Hero } from "@/sections/hero";
+import { About } from "@/sections/about";
+import { Skills } from "@/sections/skills";
+import { Experience } from "@/sections/experience";
+import { Projects } from "@/sections/projects";
+import { Education } from "@/sections/education";
+import { Achievements } from "@/sections/achievements";
+import { Contact } from "@/sections/contact";
+import { Footer } from "@/sections/footer";
 
 export default function Page() {
   return (
@@ -17,10 +18,10 @@ export default function Page() {
       <Skills />
       <Experience />
       <Projects />
-      <Certifications />
+      <Education />
+      <Achievements />
       <Contact />
       <Footer />
     </main>
   );
 }
-

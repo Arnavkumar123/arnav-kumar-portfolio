@@ -36,11 +36,11 @@ export function CustomCursor() {
   return (
     <>
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[55] hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-200/40 bg-cyan-300/20 blur-[2px] md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[55] hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/30 bg-sky-300/20 blur-[2px] md:block"
         style={{ x: smoothX, y: smoothY, opacity: visible ? 1 : 0 }}
       />
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[54] hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-200/[0.15] bg-cyan-300/[0.08] backdrop-blur-sm md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[54] hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/[0.15] bg-sky-300/[0.08] backdrop-blur-sm md:block"
         style={{ x: smoothX, y: smoothY, opacity: visible ? 1 : 0 }}
       />
     </>

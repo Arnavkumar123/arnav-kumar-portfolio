@@ -16,4 +16,3 @@ export function GlassCard({ className, children }: GlassCardProps) {
     </div>
   );
 }
-

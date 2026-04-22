@@ -5,6 +5,7 @@ const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
+    "./sections/**/*.{ts,tsx}",
     "./utils/**/*.{ts,tsx}"
   ],
   theme: {
@@ -55,6 +56,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
         mono: ["var(--font-mono)"],
       },
     },
@@ -63,4 +65,3 @@ const config: Config = {
 };
 
 export default config;
-

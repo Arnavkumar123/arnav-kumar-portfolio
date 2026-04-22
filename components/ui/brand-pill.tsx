@@ -9,7 +9,7 @@ export function BrandPill({ children, className }: BrandPillProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 shadow-[0_8px_30px_rgba(2,8,23,0.25)]",
+        "inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-[0_8px_30px_rgba(15,23,42,0.08)]",
         className,
       )}
     >
@@ -17,4 +17,3 @@ export function BrandPill({ children, className }: BrandPillProps) {
     </span>
   );
 }
-

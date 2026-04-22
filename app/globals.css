@@ -3,30 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Poppins", "Inter", "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  --bg: #020617;
-  --panel: rgba(15, 23, 42, 0.66);
-  --panel-strong: rgba(15, 23, 42, 0.9);
-  --line: rgba(148, 163, 184, 0.16);
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #22d3ee;
-  --accent-2: #a78bfa;
+  --bg: #f7f4ee;
+  --panel: rgba(255, 255, 255, 0.62);
+  --panel-strong: rgba(255, 255, 255, 0.78);
+  --line: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0ea5e9;
+  --accent-2: #8b5cf6;
 }
 
 html {
   scroll-behavior: smooth;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 18%, rgba(139, 92, 246, 0.12), transparent 26%),
+    radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.08), transparent 32%),
+    var(--bg);
 }
 
 body {
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(circle at top, rgba(34, 211, 238, 0.18), transparent 30%),
-    radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.14), transparent 25%),
-    radial-gradient(circle at 20% 70%, rgba(16, 185, 129, 0.08), transparent 28%),
-    var(--bg);
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 30%),
+    linear-gradient(180deg, rgba(247, 244, 238, 0.96), rgba(243, 239, 231, 1));
 }
 
 * {
@@ -34,8 +38,8 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.24);
-  color: #f8fafc;
+  background: rgba(14, 165, 233, 0.18);
+  color: #020617;
 }
 
 ::-webkit-scrollbar {
@@ -43,21 +47,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #f7f4ee;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(34, 211, 238, 0.5), rgba(167, 139, 250, 0.55));
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.55), rgba(139, 92, 246, 0.55));
 }
 
 @layer components {
   .glass-panel {
-    @apply border border-white/10 bg-white/5 backdrop-blur-2xl shadow-[0_16px_60px_rgba(2,8,23,0.45)];
+    @apply border border-white/60 bg-white/70 backdrop-blur-2xl shadow-[0_20px_60px_rgba(15,23,42,0.08)];
   }
 
   .glass-panel-strong {
-    @apply border border-white/[0.12] bg-slate-950/70 backdrop-blur-2xl shadow-[0_20px_80px_rgba(2,8,23,0.55)];
+    @apply border border-white/80 bg-white/80 backdrop-blur-2xl shadow-[0_24px_80px_rgba(15,23,42,0.12)];
   }
 
   .section-shell {
@@ -65,25 +69,25 @@ body {
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.24em] text-cyan-200/90;
+    @apply inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.24em] text-sky-700;
   }
 
   .section-title {
-    @apply text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl;
+    @apply text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl;
   }
 
   .section-lead {
-    @apply max-w-2xl text-sm leading-7 text-slate-300 sm:text-base;
+    @apply max-w-2xl text-sm leading-7 text-slate-600 sm:text-base;
   }
 
   .soft-ring {
-    @apply relative before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-white/10 before:content-[''];
+    @apply relative before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-white/60 before:content-[''];
   }
 }
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 40%, #a78bfa 80%, #ffffff 100%);
+    background: linear-gradient(90deg, #0f172a 0%, #0369a1 35%, #7c3aed 70%, #0f172a 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -91,8 +95,8 @@ body {
   }
 
   .bg-grid {
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
     background-size: 42px 42px;
   }
 
@@ -105,10 +109,10 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.04;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+      linear-gradient(rgba(15, 23, 42, 0.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.25) 1px, transparent 1px);
     background-size: 3px 3px;
     mix-blend-mode: soft-light;
   }

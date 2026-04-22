@@ -9,10 +9,9 @@ export function ScrollProgress() {
   return (
     <div className="fixed left-0 top-0 z-[60] h-1 w-full">
       <motion.div
-        className="h-full origin-left bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400"
+        className="h-full origin-left bg-gradient-to-r from-sky-500 via-cyan-400 to-violet-500"
         style={{ scaleX }}
       />
     </div>
   );
 }
-
